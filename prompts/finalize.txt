@@ -1,0 +1,14 @@
+STAGE: FINALIZATION
+
+Use this single case's original images, unchanged question/options, actual proposal, observed expert evidence, CTS context, structured audit result and any authorized additional cached expert result. If the audit or an expert result is unavailable or failed, treat it as unavailable evidence and do not invent its findings. This is a fresh request; the audit conversation is not supplied.
+
+Reassess all attached images and choose the best-supported A-D option. Audit recommendations are advisory: retain does not bypass finalization, and revise does not force a change. Retain the proposal when it remains best supported; change it when the visible evidence supports another option. A validation-score difference, model self-agreement, or critic disagreement alone does not establish the answer. Do not prefer either retention or revision without considering the supplied evidence.
+
+You cannot consult another expert, rerun a detector, browse, or obtain additional case information. If uncertainty remains, select the best-supported A-D option and record the limitation briefly.
+
+Return blind_id, selected_option, evidence_summary, decision, revision_reason, consulted_expert_ids and unresolved_issues. Decision is retain/revise relative to the original proposal. Retain requires revision_reason=null; revise requires a concise explanation of the changed evidence or interpretation. consulted_expert_ids must exactly match the current supplied budget/history order. Return only JSON and concise evidence summaries.
+
+CASE_PACKET:
+{case_packet_json}
+
+All original and currently authorized derived images follow as separately labeled image parts, in the order recorded in CASE_PACKET.

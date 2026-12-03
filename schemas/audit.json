@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "blind_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "retain",
+        "revise",
+        "consult"
+      ]
+    },
+    "findings": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "issue_type": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "expert_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "blind_id",
+    "action",
+    "findings",
+    "issue_type",
+    "expert_id"
+  ]
+}

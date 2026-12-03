@@ -1,0 +1,226 @@
+{
+  "cases": [
+    {
+      "blind_id": "SYNTHETIC_CASE_001",
+      "case_identity_sha256": "67a90fd0a093aa47524991d3ff7b3c4fb2651145397cbd063e8285d6f7fc8041",
+      "experts": {
+        "azure": {
+          "identity_sha256": "d4c3f2028567552b4c8d81cfed890f63c77e9496a0c66dbb0380df2befbadaf0",
+          "result": {
+            "status": "success",
+            "prediction": "A",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_pretrained": {
+          "identity_sha256": "130b62d1c1d69ff599edb4bc3f93029e1bacc33b026dcfa0214d97724078264a",
+          "result": {
+            "status": "success",
+            "prediction": "B",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunedbox": {
+          "identity_sha256": "d12150b46c148796c982f8a4ce10d87f4235662928a1da2dce9492a53d2fe99c",
+          "result": {
+            "status": "success",
+            "prediction": "C",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunednobox": {
+          "identity_sha256": "838d730f281fc90e40323da43ec13cb55ce5474ddc24ee55afb666d78adddc2d",
+          "result": {
+            "status": "invalid_output",
+            "prediction": null,
+            "rationale": "SYNTHETIC fixture invalid-output example authored locally; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "gemini": {
+          "identity_sha256": "1d8bfdc682d2ba3690f4ea68d06d5bf9b2473ac2f0b33027e8109714b34f3e5a",
+          "result": {
+            "status": "success",
+            "prediction": "A",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "gemini_maskrcnn_top1_per_original": {
+          "identity_sha256": "624674bfcde7a9b08bccd948808e910e18e3f192a78b3ce559b8c15bcad16841",
+          "result": {
+            "status": "success",
+            "prediction": "B",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [
+            {
+              "role": "predicted_box",
+              "label": "SYNTHETIC drawing 1",
+              "path": "assets/synthetic_red_derived_fixture.png",
+              "sha256": "c40c083edc77c7f43fc370f17fabc688f83f994bf6d4c0fb923409b5d115ed70"
+            }
+          ],
+          "detector_statuses": [
+            {
+              "original_label": "SYNTHETIC drawing 1",
+              "status": "SYNTHETIC_fixture_rectangle_no_detector_run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_002",
+      "case_identity_sha256": "bf4ae38aa83bb15bc0c122400695506ad6fba8fd7ef4e3a9c7badf1339359d12",
+      "experts": {
+        "azure": {
+          "identity_sha256": "d4c3f2028567552b4c8d81cfed890f63c77e9496a0c66dbb0380df2befbadaf0",
+          "result": {
+            "status": "success",
+            "prediction": "B",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_pretrained": {
+          "identity_sha256": "130b62d1c1d69ff599edb4bc3f93029e1bacc33b026dcfa0214d97724078264a",
+          "result": {
+            "status": "success",
+            "prediction": "C",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunedbox": {
+          "identity_sha256": "d12150b46c148796c982f8a4ce10d87f4235662928a1da2dce9492a53d2fe99c",
+          "result": {
+            "status": "success",
+            "prediction": "D",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunednobox": {
+          "identity_sha256": "838d730f281fc90e40323da43ec13cb55ce5474ddc24ee55afb666d78adddc2d",
+          "result": {
+            "status": "success",
+            "prediction": "A",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "gemini": {
+          "identity_sha256": "1d8bfdc682d2ba3690f4ea68d06d5bf9b2473ac2f0b33027e8109714b34f3e5a",
+          "result": {
+            "status": "success",
+            "prediction": "B",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "gemini_maskrcnn_top1_per_original": {
+          "identity_sha256": "624674bfcde7a9b08bccd948808e910e18e3f192a78b3ce559b8c15bcad16841",
+          "result": {
+            "status": "success",
+            "prediction": "C",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [
+            {
+              "role": "predicted_box",
+              "label": "SYNTHETIC drawing 1 of 2",
+              "path": "assets/synthetic_blue_derived_fixture.png",
+              "sha256": "87d22e29a7675b6a0b92e1b5e04d6e225de90edb9374f0b72a34d171adf6d408"
+            },
+            {
+              "role": "predicted_box",
+              "label": "SYNTHETIC drawing 2 of 2",
+              "path": "assets/synthetic_green_derived_fixture.png",
+              "sha256": "6aa35e37c240bf362825fa8c7cd6f9237658bbba1a1277ff1106b7ebe1890d22"
+            }
+          ],
+          "detector_statuses": [
+            {
+              "original_label": "SYNTHETIC drawing 1 of 2",
+              "status": "SYNTHETIC_fixture_rectangle_no_detector_run"
+            },
+            {
+              "original_label": "SYNTHETIC drawing 2 of 2",
+              "status": "SYNTHETIC_fixture_rectangle_no_detector_run"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_003",
+      "case_identity_sha256": "26c6a2e3b6716c502b2afe8f772c8459ed63dd010e21b02366ed9eb650bdb821",
+      "experts": {
+        "azure": {
+          "identity_sha256": "d4c3f2028567552b4c8d81cfed890f63c77e9496a0c66dbb0380df2befbadaf0",
+          "result": {
+            "status": "success",
+            "prediction": "C",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_pretrained": {
+          "identity_sha256": "130b62d1c1d69ff599edb4bc3f93029e1bacc33b026dcfa0214d97724078264a",
+          "result": {
+            "status": "success",
+            "prediction": "D",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunedbox": {
+          "identity_sha256": "d12150b46c148796c982f8a4ce10d87f4235662928a1da2dce9492a53d2fe99c",
+          "result": {
+            "status": "success",
+            "prediction": "A",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "biomedclip_tunednobox": {
+          "identity_sha256": "838d730f281fc90e40323da43ec13cb55ce5474ddc24ee55afb666d78adddc2d",
+          "result": {
+            "status": "success",
+            "prediction": "B",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        },
+        "gemini": {
+          "identity_sha256": "1d8bfdc682d2ba3690f4ea68d06d5bf9b2473ac2f0b33027e8109714b34f3e5a",
+          "result": {
+            "status": "success",
+            "prediction": "C",
+            "rationale": "SYNTHETIC fixture candidate response authored locally for format demonstration; no model was run."
+          },
+          "images": [],
+          "detector_statuses": []
+        }
+      }
+    }
+  ]
+}

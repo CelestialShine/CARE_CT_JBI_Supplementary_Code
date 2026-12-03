@@ -1,0 +1,71 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "blind_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "selected_option": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    "evidence_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "retain",
+        "revise"
+      ]
+    },
+    "revision_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "consulted_expert_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100
+      },
+      "maxItems": 4
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12000
+      },
+      "maxItems": 20
+    }
+  },
+  "required": [
+    "blind_id",
+    "selected_option",
+    "evidence_summary",
+    "decision",
+    "revision_reason",
+    "consulted_expert_ids",
+    "unresolved_issues"
+  ]
+}

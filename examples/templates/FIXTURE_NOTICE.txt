@@ -1,0 +1,34 @@
+SYNTHETIC FIXTURES ONLY
+
+Every image is a locally drawn 64 x 64 colored-square PNG. These are geometric
+format examples, not CT scans, clinical examples, or patient data. The schema
+q_type values are retained solely to exercise the existing data contract.
+
+Every catalog identity hash identifies an invented fixture role. The required
+expert_id values are schema roles; they do not select a service, model version,
+checkpoint, detector, or inference configuration.
+
+Every cached prediction, rationale, error and detector status was authored for
+this example. Magenta outlined derived PNGs are dummy TOP1-format views, with
+one view per original in the original order. No detector or model was run.
+
+validation_report.json contains 20 invented validation/model_selection cases:
+2 per each of the 10 task/visual schema strata, including 10 nobox cases. Its
+110 rows are fabricated, including all success/error flags and answer choices.
+The official_CT_Bench/qa_clip.json source_schema value is a required schema
+identifier only; no official dataset file or medical image was accessed.
+
+profiles.json is built from that fabricated report. ALL of its counts, errors,
+accuracies, confidence intervals, pair statistics and rates are synthetic
+fixtures. They are not empirical performance or evidence for any expert role.
+Its strict schema does not admit a fixture marker, so this notice and the
+hash-anchored report supply the explicit synthetic provenance.
+
+scoring_only/labels.json contains answers to the geometric examples. Keep it
+outside inference run directories; never add it to cases, cache, review jobs,
+requests or prompts. It is only for separate optional post-seal scoring.
+
+Use ../prepare_inputs.py --output-dir PATH before the runtime: template image
+paths are relative to this directory. Preparation copies assets, writes paths
+for the chosen destination, validates inputs offline and prints file hashes.
+No backend configuration, credentials or inference settings are supplied.

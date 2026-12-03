@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "blind_id": "SYNTHETIC_CASE_001",
+      "reference_option": "A"
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_002",
+      "reference_option": "B"
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_003",
+      "reference_option": "C"
+    }
+  ]
+}

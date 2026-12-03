@@ -1,0 +1,14 @@
+STAGE: AUDIT
+
+Read CASE_PACKET and inspect every attached image. Assess whether the actual comparison-stage proposal is supported by the images, option interpretation and already observed expert evidence.
+
+Return action retain, revise or consult, with concise findings and issue_type. Retain/revise are recommendations, not final answers. Do not provide selected_option, a replacement letter, or an answer recommendation in the findings.
+
+Consult is allowed only if budget_state permits it. Select at most one previously unseen expert from budget_state.available_expert_ids whose fixed cached evidence could resolve a material uncertainty. Total consultations include the primary expert and failures: at most four exact expert identities and at most two BioMedCLIP variants. A consult reveals an existing result after the audit stage is sealed; it does not send a question to that expert or run a model or detector. For retain/revise, expert_id must be null.
+
+Every valid proposal, including audit-retain cases, will receive separate finalization. Do not assume a revision is required. Return only blind_id, action, findings, issue_type and expert_id; expert_id is a permitted expert ID for consult and null otherwise.
+
+CASE_PACKET:
+{case_packet_json}
+
+All original and currently authorized derived images follow as separately labeled image parts, in the order recorded in CASE_PACKET.

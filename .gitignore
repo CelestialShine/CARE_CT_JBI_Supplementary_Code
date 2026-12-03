@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.DS_Store
+
+# Generated local inputs and run artifacts; synthetic templates remain tracked.
+/example_inputs/
+/demo_*
+/runs/
+/outputs/
+/data/
+*.zip

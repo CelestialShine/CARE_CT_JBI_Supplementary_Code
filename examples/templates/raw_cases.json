@@ -1,0 +1,79 @@
+{
+  "cases": [
+    {
+      "blind_id": "SYNTHETIC_CASE_001",
+      "q_type": "ct2attrib",
+      "visual_condition": "nobox",
+      "question": "SYNTHETIC FORMAT FIXTURE (nonmedical): What color is the central square in this geometric drawing?",
+      "options": {
+        "A": "Red",
+        "B": "Blue",
+        "C": "Green",
+        "D": "Yellow"
+      },
+      "images": [
+        {
+          "role": "original",
+          "label": "SYNTHETIC drawing 1",
+          "path": "assets/synthetic_red_original.png",
+          "sha256": "a986f8a0fc8c6d9af1aee2192cea0b5abbbd88cdd7819b685160198c269f9d05"
+        }
+      ],
+      "proposal": null,
+      "observed_history": [],
+      "consulted_expert_ids": []
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_002",
+      "q_type": "ct2attrib",
+      "visual_condition": "nobox",
+      "question": "SYNTHETIC FORMAT FIXTURE (nonmedical): What color is the central square in the FIRST of the two ordered geometric drawings?",
+      "options": {
+        "A": "Red",
+        "B": "Blue",
+        "C": "Green",
+        "D": "Yellow"
+      },
+      "images": [
+        {
+          "role": "original",
+          "label": "SYNTHETIC drawing 1 of 2",
+          "path": "assets/synthetic_blue_original.png",
+          "sha256": "bede15c21f0a69a790df9f443240a7a51b552fd632315495c916d357dc9be110"
+        },
+        {
+          "role": "original",
+          "label": "SYNTHETIC drawing 2 of 2",
+          "path": "assets/synthetic_green_original.png",
+          "sha256": "b4ac1c781bfd99a8e386d7ab061f05e565107c4c46aaad921e7ecc3a21d97702"
+        }
+      ],
+      "proposal": null,
+      "observed_history": [],
+      "consulted_expert_ids": []
+    },
+    {
+      "blind_id": "SYNTHETIC_CASE_003",
+      "q_type": "ct2attrib",
+      "visual_condition": "bbox",
+      "question": "SYNTHETIC FORMAT FIXTURE (nonmedical): What color is the square inside the black rectangular outline in this geometric drawing?",
+      "options": {
+        "A": "Purple",
+        "B": "Orange",
+        "C": "Yellow",
+        "D": "Gray"
+      },
+      "images": [
+        {
+          "role": "original",
+          "label": "SYNTHETIC outlined drawing 1",
+          "path": "assets/synthetic_yellow_bbox_original.png",
+          "sha256": "572d490e55832ebde0d6e3a10369d813fbadc48c3fe6ca591690f04d7a65172a"
+        }
+      ],
+      "proposal": null,
+      "observed_history": [],
+      "consulted_expert_ids": []
+    }
+  ]
+}

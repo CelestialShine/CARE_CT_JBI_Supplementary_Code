@@ -1,0 +1,62 @@
+[
+  {
+    "expert_id": "azure",
+    "family": "azure",
+    "input_condition": "native_original",
+    "identity_sha256": "d4c3f2028567552b4c8d81cfed890f63c77e9496a0c66dbb0380df2befbadaf0",
+    "identity": {
+      "source_identity_sha256": "d4c3f2028567552b4c8d81cfed890f63c77e9496a0c66dbb0380df2befbadaf0"
+    },
+    "display_name": "SYNTHETIC fixture role: azure"
+  },
+  {
+    "expert_id": "biomedclip_pretrained",
+    "family": "biomedclip",
+    "input_condition": "native_original",
+    "identity_sha256": "130b62d1c1d69ff599edb4bc3f93029e1bacc33b026dcfa0214d97724078264a",
+    "identity": {
+      "source_identity_sha256": "130b62d1c1d69ff599edb4bc3f93029e1bacc33b026dcfa0214d97724078264a"
+    },
+    "display_name": "SYNTHETIC fixture role: biomedclip_pretrained"
+  },
+  {
+    "expert_id": "biomedclip_tunedbox",
+    "family": "biomedclip",
+    "input_condition": "native_original",
+    "identity_sha256": "d12150b46c148796c982f8a4ce10d87f4235662928a1da2dce9492a53d2fe99c",
+    "identity": {
+      "source_identity_sha256": "d12150b46c148796c982f8a4ce10d87f4235662928a1da2dce9492a53d2fe99c"
+    },
+    "display_name": "SYNTHETIC fixture role: biomedclip_tunedbox"
+  },
+  {
+    "expert_id": "biomedclip_tunednobox",
+    "family": "biomedclip",
+    "input_condition": "native_original",
+    "identity_sha256": "838d730f281fc90e40323da43ec13cb55ce5474ddc24ee55afb666d78adddc2d",
+    "identity": {
+      "source_identity_sha256": "838d730f281fc90e40323da43ec13cb55ce5474ddc24ee55afb666d78adddc2d"
+    },
+    "display_name": "SYNTHETIC fixture role: biomedclip_tunednobox"
+  },
+  {
+    "expert_id": "gemini",
+    "family": "gemini",
+    "input_condition": "native_original",
+    "identity_sha256": "1d8bfdc682d2ba3690f4ea68d06d5bf9b2473ac2f0b33027e8109714b34f3e5a",
+    "identity": {
+      "source_identity_sha256": "1d8bfdc682d2ba3690f4ea68d06d5bf9b2473ac2f0b33027e8109714b34f3e5a"
+    },
+    "display_name": "SYNTHETIC fixture role: gemini"
+  },
+  {
+    "expert_id": "gemini_maskrcnn_top1_per_original",
+    "family": "gemini",
+    "input_condition": "predicted_top1_per_original_image",
+    "identity_sha256": "624674bfcde7a9b08bccd948808e910e18e3f192a78b3ce559b8c15bcad16841",
+    "identity": {
+      "source_identity_sha256": "624674bfcde7a9b08bccd948808e910e18e3f192a78b3ce559b8c15bcad16841"
+    },
+    "display_name": "SYNTHETIC fixture role: gemini_maskrcnn_top1_per_original"
+  }
+]
