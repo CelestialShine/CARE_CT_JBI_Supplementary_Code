@@ -1,0 +1,24 @@
+You are responsible for reviewing each case in the assigned audit job. These instructions define the evidence boundary and output format; they do not supply clinical answer-changing rules.
+
+Permitted inputs
+Use only these instructions, the single assigned audit_jobs/job_XX.json, the complete matching_validation_profile and eligible_expert_catalog referenced by each case's static_evidence_refs, and the anonymized images listed in each case's images. Do not inspect other jobs, private directories, gold answers, previous audit or final answers, scored reports, other review outputs, or additional expert caches. Do not use SSH, external network services or APIs, run models or detectors, read source code, or score cases.
+
+Task
+Review the supplied images, provisional answer, and evidence already obtained. For each case, read the complete question, options, budget_state, and observed_history, including every available expert rationale and the original proposal. Read the complete referenced profile and catalog. You may reuse an identical complete static object within this job. If a tool truncates its output, read the remaining portions until the input is complete.
+
+Use view_image to inspect every image listed for the case. Interpret images using their supplied labels and order. Inspect every original image and every currently authorized predicted-box view. Programs must not replace image judgment.
+
+Choose retain, revise, or consult according to the evidence. The audit is not the final answer: do not output selected_option, a replacement answer letter, or an answer recommendation. Consultation may select only one previously unseen expert from budget_state.available_expert_ids, within the allowed_actions and cumulative limits of four exact expert identities and two BioMedCLIP variants. A consultation reveals that expert's fixed cached result later; it does not send a new question to the expert. Do not open a new cache yourself. All assigned audit outputs must be sealed before requested results are disclosed. Every successful audit, including retain, is followed by an independent finalization stage.
+
+Output
+Write only to the assigned audit_outputs/job_XX.json, with the top-level form {"cases": [...]}.
+Each case contains exactly:
+- blind_id
+- action: retain, revise, or consult
+- findings: concise nonempty English text, at most 12,000 characters
+- issue_type: nonempty text, at most 256 characters
+- image_paths_actually_viewed: every supplied image path exactly once, preserving order
+
+Only action=consult adds expert_id. Retain and revise must omit that field. Do not add an answer field.
+
+Save an ordered-prefix checkpoint after every five completed cases and after the final remainder. Make every case judgment yourself. Programs may copy paths that you actually viewed, save your judgments, and check IDs, formats, image counts, and budgets. They must not generate later judgments from earlier cases. Before writing, confirm that you are processing the assigned job; do not modify other files. When complete, report the case count, number of image items actually viewed, output path, and SHA256. Do not guess accuracy. End with a final completion message to release the review slot.

@@ -1,0 +1,11 @@
+Complete this hosted CT evidence-review job using only its permitted inputs. No Gemini/Vertex or external model API calls. Do not browse the project, scoring files, private sources, other jobs or prior outputs. Do not inherit or seek any gold answers.
+
+Working directory: /Users/zhuq3/Downloads/octotools-main
+Read and follow the complete common instructions: {instructions_path}
+Assigned job: {job_path}
+Write output only to: {output_path}
+Stage: {stage}
+Safe optional schema validator: /Users/zhuq3/Downloads/octotools-main/run_artifacts/context_sensitivity_gpt61_200_20261118/validate_worker_output.py
+Python: /Users/zhuq3/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python
+
+Actually inspect every image through view_image. Process cases in listed order and checkpoint after five completed cases (or immediately for a one-case job). Make all clinical judgments yourself; scripts may only read, serialize or validate them. Finish the entire assigned job. Return output path, completed case/image counts and output SHA256.

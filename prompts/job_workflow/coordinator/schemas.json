@@ -1,0 +1,161 @@
+{
+  "select_primary": {
+    "additionalProperties": false,
+    "properties": {
+      "comparison_questions": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 20,
+        "title": "Comparison Questions",
+        "type": "array"
+      },
+      "primary_expert_id": {
+        "enum": [
+          "azure",
+          "gemini",
+          "biomedclip_pretrained",
+          "biomedclip_tunedbox",
+          "biomedclip_tunednobox",
+          "gemini_maskrcnn_top1_per_original"
+        ],
+        "title": "Primary Expert Id",
+        "type": "string"
+      },
+      "selection_summary": {
+        "maxLength": 8000,
+        "minLength": 1,
+        "title": "Selection Summary",
+        "type": "string"
+      }
+    },
+    "required": [
+      "primary_expert_id",
+      "selection_summary",
+      "comparison_questions"
+    ],
+    "title": "PrimaryOutput",
+    "type": "object"
+  },
+  "compare_or_propose": {
+    "$defs": {
+      "ConsultOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "consult",
+            "title": "Action",
+            "type": "string"
+          },
+          "expert_id": {
+            "enum": [
+              "azure",
+              "gemini",
+              "biomedclip_pretrained",
+              "biomedclip_tunedbox",
+              "biomedclip_tunednobox",
+              "gemini_maskrcnn_top1_per_original"
+            ],
+            "title": "Expert Id",
+            "type": "string"
+          },
+          "issue_to_resolve": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Issue To Resolve",
+            "type": "string"
+          },
+          "selection_summary": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Selection Summary",
+            "type": "string"
+          }
+        },
+        "required": [
+          "action",
+          "expert_id",
+          "issue_to_resolve",
+          "selection_summary"
+        ],
+        "title": "ConsultOutput",
+        "type": "object"
+      },
+      "ProposalOutput": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "const": "propose",
+            "title": "Action",
+            "type": "string"
+          },
+          "consulted_expert_ids": {
+            "items": {
+              "enum": [
+                "azure",
+                "gemini",
+                "biomedclip_pretrained",
+                "biomedclip_tunedbox",
+                "biomedclip_tunednobox",
+                "gemini_maskrcnn_top1_per_original"
+              ],
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Consulted Expert Ids",
+            "type": "array"
+          },
+          "evidence_summary": {
+            "maxLength": 12000,
+            "minLength": 1,
+            "title": "Evidence Summary",
+            "type": "string"
+          },
+          "reason_to_stop": {
+            "maxLength": 8000,
+            "minLength": 1,
+            "title": "Reason To Stop",
+            "type": "string"
+          },
+          "selected_option": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ],
+            "title": "Selected Option",
+            "type": "string"
+          },
+          "unresolved_issues": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 20,
+            "title": "Unresolved Issues",
+            "type": "array"
+          }
+        },
+        "required": [
+          "action",
+          "selected_option",
+          "evidence_summary",
+          "consulted_expert_ids",
+          "unresolved_issues",
+          "reason_to_stop"
+        ],
+        "title": "ProposalOutput",
+        "type": "object"
+      }
+    },
+    "anyOf": [
+      {
+        "$ref": "#/$defs/ConsultOutput"
+      },
+      {
+        "$ref": "#/$defs/ProposalOutput"
+      }
+    ],
+    "title": "ComparisonOutput"
+  }
+}

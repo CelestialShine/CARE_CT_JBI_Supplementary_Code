@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clinical-task profiles from validation-selection rows (portable adaptation).
+"""Clinical-task profiles from validation-selection rows.
 
 The source is a hash-anchored completed scoring report, not production model
 evidence or an authenticator for reusing raw predictions. Only the validation

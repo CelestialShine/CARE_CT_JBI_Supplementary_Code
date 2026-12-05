@@ -1,1 +1,1 @@
-"""Independent-case Gemini/OpenAI REST execution for portable ARM."""
+"""Independent-case Gemini/OpenAI REST execution for ARM."""

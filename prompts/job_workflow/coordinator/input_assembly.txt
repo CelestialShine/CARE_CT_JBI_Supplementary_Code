@@ -1,0 +1,63 @@
+VERBATIM SOURCE EXCERPT FOR INSPECTION. This text is not a standalone executable.
+Source: provider_baselines/run_native_arm_v2.py
+Source SHA256: 8dfda05d48e1a196d928d551cc9746de488a3ce88ca92d9844ae9640479e24d6
+
+def phase_kind(phase: str) -> str:
+    if phase not in PHASE_NAMES:
+        raise ValueError("Unknown ARM v2 phase.")
+    return "compare_or_propose" if phase.startswith("compare_") else phase
+
+def available_experts(case: Mapping[str, Any], state: Mapping[str, Any]) -> list[str]:
+    used = state["consulted_expert_ids"]
+    if len(used) >= MAX_EXPERTS:
+        return []
+    available = _eligible(case) - set(used)
+    if len(set(used) & BIO) >= MAX_BIO:
+        available -= BIO
+    return sorted(available)
+
+def budget_state(case: Mapping[str, Any], state: Mapping[str, Any], phase: str) -> dict[str, Any]:
+    available = available_experts(case, state)
+    kind = phase_kind(phase)
+    if kind == "select_primary":
+        actions = ["select_primary"]
+    elif kind == "compare_or_propose":
+        actions = (["consult"] if available and phase != "compare_4" else []) + ["propose"]
+    elif kind == "audit":
+        actions = ["retain", "revise"] + (["consult"] if available else [])
+    else:
+        actions = ["retain", "revise"]
+    return {"phase": kind, "phase_id": phase, "allowed_actions": actions,
+        "available_expert_ids": available if kind != "finalize" else [],
+        "consulted_expert_ids": list(state["consulted_expert_ids"]),
+        "remaining_expert_consultations": MAX_EXPERTS - len(state["consulted_expert_ids"]),
+        "remaining_biomedclip_consultations": MAX_BIO - len(set(state["consulted_expert_ids"]) & BIO),
+        "max_new_coordinator_calls": MAX_CALLS, "fresh_expert_calls": 0,
+        "expert_identity_unit": "exact_expert_id_not_family",
+        "evidence_mode": "authenticated_fixed_cached_results_no_fresh_targeted_expert_analysis"}
+
+def expert_catalog(context: Mapping[str, Any], case: Mapping[str, Any]) -> list[dict[str, Any]]:
+    # Catalog never contains current-case predictions, statuses, or rationales.
+    return [context["catalog"][expert] for expert in sorted(_eligible(case))]
+
+def build_prompt(context: Mapping[str, Any], case: Mapping[str, Any], state: Mapping[str, Any], phase: str) -> str:
+    prompts = context["review"]["prompts"]
+    profile = context["profiles_by_stratum"][(case["q_type"], case["visual_condition"])]
+    values = {"q_type": case["q_type"], "visual_condition": case["visual_condition"], "question": case["question"],
+        **{"option_" + letter: case["choices"][letter] for letter in "ABCD"},
+        "matching_validation_profile_json": json.dumps(profile, sort_keys=True),
+        "expert_catalog_json": json.dumps(expert_catalog(context, case), sort_keys=True),
+        "budget_state_json": json.dumps(budget_state(case, state, phase), sort_keys=True),
+        "observed_history_json": json.dumps(state["history"], sort_keys=True)}
+    return prompts[phase_kind(phase)] + "\n\n" + prompts["shared_input"].format(**values)
+
+def build_content(context: Mapping[str, Any], case: Mapping[str, Any], state: Mapping[str, Any], prompt: str) -> list[str | bytes]:
+    content: list[str | bytes] = [prompt, "ORIGINAL IMAGES (always retained)"]
+    for item, payload in zip(case["images"], native.image_payloads(case, context["asset_root"])):
+        content.extend([item["label"], payload])
+    if TOP1 in state["consulted_expert_ids"]:
+        derived = context["derived_by_id"][case["qa_id"]]
+        content.append("DERIVED IMAGES: Gemini + Mask R-CNN per-original predicted boxes; not ground truth")
+        for item, payload in zip(derived["images"], native.image_payloads(derived, context["derived_asset_root"])):
+            content.extend(["Predicted-box " + item["label"] + " (maps to original " + item["label"] + ")", payload])
+    return content

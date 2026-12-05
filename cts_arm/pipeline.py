@@ -1,6 +1,5 @@
-"""Portable file handoff for a multimodal reviewer; no provider/model calls.
+"""Stage handoff for multimodal evidence review; no provider/model calls.
 
-This is an explicit extraction/adaptation, not the frozen experiment runner.
 Each case and stage is a fresh REST request; request-side image receipts do not prove model attention.
 """
 import copy

@@ -1,4 +1,4 @@
-"""Portable upstream ARM selection/comparison over a caller-owned fixed cache.
+"""Coordinator selection and comparison over a caller-owned fixed cache.
 
 Only ``coordinate(..., live=True)`` can invoke the provider transport. Every
 phase is one independent request and one durable attempt, without retries.

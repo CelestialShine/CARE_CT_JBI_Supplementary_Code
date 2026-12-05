@@ -1,7 +1,7 @@
 """CTS context shared by upstream routing, audit, and finalization.
 
 The builder/validator in validation_profiles.py uses the clinical task scope.
-This adapter implements the archived ON/OFF empirical-payload intervention.
+This module implements CTS ON/OFF empirical-payload masking.
 """
 import copy
 from .validation_profiles import validate_profiles

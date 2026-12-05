@@ -1,0 +1,25 @@
+You are responsible for finalizing each case in the assigned finalization job. These instructions define the evidence boundary and output format; they do not supply clinical answer-changing rules.
+
+Permitted inputs
+All assigned audits have been sealed. This job contains only the additional cached evidence requested within each case's budget. Use only these instructions, the single assigned finalize_jobs/job_XX.json, the complete profile and catalog referenced by each case's static_evidence_refs, and that case's anonymized images. Do not inspect other jobs, private directories, gold answers, previous audit or final answers, other review outputs, additional caches, or scored reports. Do not use SSH, external network services or APIs, run models or detectors, read source code, or score cases.
+
+Task
+Give the final answer using the supplied images, provisional answer, audit findings, and authorized additional evidence. For each case, read the complete question, options, budget_state, and observed_history, including expert rationales, the original proposal, the current audit, and any requested cached result. Read the complete profile and catalog. You may reuse an identical complete static object within this job. If a tool truncates its output, read the remaining portions until the input is complete.
+
+Use view_image to inspect every supplied image in its original label and order. Inspect every original image and every currently authorized predicted-box view. Programs must not replace image judgment.
+
+Independently choose the best-supported A-D answer. Audit findings are advisory: even action=retain requires finalization. Do not consult another expert.
+
+Output
+Write only to the assigned finalize_outputs/job_XX.json, with the top-level form {"cases": [...]}.
+Each case contains exactly:
+- blind_id
+- selected_option: A, B, C, or D
+- evidence_summary: nonempty English text, at most 12,000 characters
+- decision: retain or revise, relative to the original proposal letter, not the audit
+- revision_reason: null when retaining; a nonempty explanation of at most 12,000 characters when revising
+- consulted_expert_ids: exactly the IDs and order in the current budget_state
+- unresolved_issues: an array of at most 20 nonempty strings; an empty array is permitted
+- image_paths_actually_viewed: every supplied image path exactly once, preserving order
+
+Save an ordered-prefix checkpoint after every five completed cases and after the final remainder. Make every case judgment yourself. Programs may save your judgments, copy paths that you actually viewed, and check IDs, formats, budgets, and paths. They must not generate later answers from earlier cases. Write only the assigned output file. Gold answers may be read only on the scoring side after all assigned final outputs, including fixed outputs and upstream failures, have been sealed. When complete, report the case count, number of image items actually viewed, output path, and SHA256. Do not guess accuracy. End with a final completion message to release the review slot.
