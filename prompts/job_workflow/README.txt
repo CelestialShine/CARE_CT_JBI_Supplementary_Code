@@ -1,9 +1,7 @@
 PROMPTS
 
-coordinator/   System prompt, phase prompts, output schemas, and image assembly
-arm/           Audit and finalization prompts
-context_study/ Audit, finalization, and job assignment prompts
+coordinator/   Coordinator system prompt, phase prompts, and output schemas
+arm/           ARM audit and finalization prompts
+context_study/ Case review and job assignment prompts
 
-These prompts use job files and view_image. API request templates are directly under prompts/ and use attached case packets and images. Fill {...} placeholders with the assigned paths or case evidence.
-
-The initial ARM job-launch message and provider-managed internal instructions are not included.
+Fill {...} with the assigned paths or case evidence. These prompts use job files and view_image. API templates directly under prompts/ use attached case packets and images.

@@ -1,6 +1,6 @@
 """Stateless REST adapters; only ``transport`` reads a credential or does I/O online.
 
-Request schemas checked against official documentation on 2026-12-03:
+API documentation:
 https://developers.openai.com/api/reference/resources/responses/methods/create
 https://developers.openai.com/api/docs/guides/structured-outputs
 https://ai.google.dev/api/generate-content

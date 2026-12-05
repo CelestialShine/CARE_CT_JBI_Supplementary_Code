@@ -43,12 +43,12 @@ PAIR_KEYS = frozenset({"base_model_id", "other_model_id", "same_family", "n", "b
                      "harm_rate_when_base_correct", "valid_pair_disagreement_rate"})
 CAVEATS = [
     "Only validation/model_selection aggregates are included; no test or held-out validation evaluation performance is used.",
-    "These cases are selection data, not an independent evaluation of a proposed ARM version.",
+    "These cases are selection data, not an independent evaluation of the method.",
     "Wilson 95% intervals are descriptive case-level binomial intervals. Related questions/slices from the same patient may be correlated; these are not patient-clustered confidence intervals.",
     "Both Gemini conditions belong to the same model family. Condition changes and agreement do not make their predictions independent votes.",
     "Every invalid output or model error is retained as an incorrect case. Conditional complementarity rates may have small denominators and are not guarantees for a new case.",
     "Disagreement counts compare answer choices only when both outputs are valid; both_valid_count is their explicit denominator.",
-    "BioMedCLIP size outputs are uncalibrated diagnostics and are excluded from eligible profiles and pairs. Old ARM and first-choice replay outputs are excluded entirely.",
+    "BioMedCLIP size outputs are uncalibrated diagnostics and are excluded from eligible profiles and pairs. ARM review and first-choice replay outputs are excluded entirely.",
     "This artifact is review-only aggregate context, not a mandatory ranking/routing policy, calibration model, production raw-prediction authenticator, or authorization to run inference.",
 ]
 
